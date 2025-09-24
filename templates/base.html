@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Mi App{% endblock %}</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Fondos dinámicos */
+    body.fondo-default { background-color: #f0f0f0; }
+    body.azul-admin { background-color: #87CEEB; }  /* 👈 azul cielo para admin */
+    body.rojo { background-color: #f30505; }
+    body.verde { background-color: #02f402; }
+    body.azul { background-color: #0268f6; }
+
+    .container {
+      width: 90%;
+      max-width: 520px;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      background: rgba(255,255,255,0.9); 
+    }
+
+    .msg {
+      padding: 8px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+    }
+    .msg.error { background: #ffd6d6; }
+    .msg.success { background: #d6ffd6; }
+    .msg.info { background: #d6e7ff; }
+  </style>
+</head>
+
+<!-- ✅ El body recibe la clase que mandamos desde Flask -->
+<body class="{{ fondo or 'fondo-default' }}">
+  <div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for cat, msg in messages %}
+          <div class="msg {{ cat }}">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

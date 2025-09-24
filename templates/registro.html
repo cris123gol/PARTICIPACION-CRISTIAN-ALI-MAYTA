@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block title %}Registro{% endblock %}
+{% block content %}
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #a8d8ff, #e6f7ff);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .register-card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0px 8px 20px rgba(0, 123, 255, 0.2);
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .register-card h2 {
+      color: #007BFF;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .register-card label {
+      display: block;
+      text-align: left;
+      color: #0056b3;
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .register-card input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #b3d9ff;
+      border-radius: 8px;
+      background: #f0f8ff;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+
+    .register-card input:focus {
+      outline: none;
+      border-color: #007BFF;
+      box-shadow: 0px 0px 8px rgba(0, 123, 255, 0.4);
+    }
+
+    .register-card button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #007BFF;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .register-card button:hover {
+      background: #0056b3;
+    }
+
+    .register-card a {
+      display: inline-block;
+      margin-top: 15px;
+      color: #007BFF;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .register-card a:hover {
+      color: #0056b3;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+
+  <div class="register-card">
+    <h2>Registro de Usuario</h2>
+    <form method="post" action="{{ url_for('registro') }}">
+      <div>
+        <label for="username">Nombre de usuario</label>
+        <input type="text" id="username" name="username" required>
+      </div>
+      <div>
+        <label for="password">Contraseña</label>
+        <input type="password" id="password" name="password" required>
+      </div>
+      <div>
+        <label for="color">Color favorito</label>
+        <input type="color" id="color" name="color" value="#ffffff">
+      </div>
+      <button type="submit">Registrar</button>
+    </form>
+    <a href="{{ url_for('login') }}">¿Ya tienes cuenta? Inicia sesión</a>
+  </div>
+{% endblock %}

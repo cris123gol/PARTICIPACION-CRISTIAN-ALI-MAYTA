@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+{% block content %}
+  <h2>Bienvenido, {{ usuario }}</h2>
+  <p>Este es tu inicio. El fondo de la página aplica tu color favorito.</p>
+  <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+{% endblock %}
